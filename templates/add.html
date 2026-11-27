@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Добавить новый тур </h2>
+
+{% if errors %}
+    {% for error in errors %}
+        <p style="color: red;">{{ error }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+
+    <p>
+        <label>Название тура:</label><br>
+        <input type="text" name="title" value="{{ title or '' }}">
+    </p>
+
+    <p>
+        <label>Описание:</label><br>
+        <textarea name="description">{{ description or '' }}</textarea>
+    </p>
+
+    <p>
+        <label>Страна:</label><br>
+        <input type="text" name="country" value="{{ country or '' }}">
+    </p>
+
+    <p>
+        <label>Продолжительность:</label><br>
+        <input type="text" name="duration" value="{{ duration or '' }}">
+    </p>
+
+    <p>
+        <label>Цена:</label><br>
+        <input type="text" name="price" value="{{ price or '' }}">
+    </p>
+
+    <button type="submit">Добавить тур</button>
+
+</form>
+
+{% endblock %}

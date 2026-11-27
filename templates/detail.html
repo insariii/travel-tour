@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ tour.title }}</h2>
+
+{% if tour.image %}
+    <img src="{{ tour.image }}" width="350">
+{% endif %}
+
+<p><b>Страна:</b> {{ tour.country }}</p>
+
+<p><b>Описание:</b> {{ tour.description }}</p>
+
+<p><b>Продолжительность:</b> {{ tour.duration }}</p>
+
+<p><b>Цена:</b> {{ tour.price }} руб.</p>
+
+<hr>
+
+<a href="{{ url_for('edit_tour', tour_id=tour.id) }}">
+    Редактировать тур
+</a>
+
+<br><br>
+
+<form method="POST"
+      action="{{ url_for('delete_tour', tour_id=tour.id) }}">
+
+    <button type="submit">Удалить тур</button>
+
+</form>
+
+<br>
+
+<a href="{{ url_for('index') }}">Вернуться к списку туров</a>
+
+{% endblock %}
